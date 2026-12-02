@@ -1,0 +1,52 @@
+name: Unit Tests
+
+on:
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  packages: read
+
+jobs:
+  Sqlite-PHP8:
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+    - name: Validate composer.json and composer.lock
+      run: composer validate
+    - name: Install dependencies
+      run: composer install --prefer-dist --no-progress --no-suggest
+    - name: Unit tests with Sqlite
+      run: ./vendor/bin/phpunit -c tests/units.sqlite.xml
+
+  Postgres-PHP8:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:9.4@sha256:42a7a6a647a602efa9592edd1f56359800d079b93fa52c5d92244c58ac4a2ab9
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: kanboard_unit_test
+        ports:
+        - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+    - name: Validate composer.json and composer.lock
+      run: composer validate
+    - name: Install dependencies
+      run: composer install --prefer-dist --no-progress --no-suggest
+    - name: Unit tests with Postgres
+      run: ./vendor/bin/phpunit -c tests/units.postgres.xml
+      env:
+        DB_HOSTNAME: 127.0.0.1
+        DB_PORT: ${{ job.services.postgres.ports['5432'] }}

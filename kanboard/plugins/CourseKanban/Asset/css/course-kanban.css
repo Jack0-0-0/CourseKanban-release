@@ -1,0 +1,1226 @@
+/* CourseKanban 课程项目管理插件样式 */
+
+/* ==========================================================================
+   1. 优先级中文彩色徽章 & 动态截止日期标签
+   ========================================================================== */
+.ck-priority-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #ffffff !important;
+    vertical-align: middle;
+    letter-spacing: 0.2px;
+}
+
+.ck-priority-high {
+    background-color: #ef4444;
+    box-shadow: 0 1px 2px rgba(239, 68, 68, 0.25);
+}
+
+.ck-priority-medium {
+    background-color: #f59e0b;
+}
+
+.ck-priority-low {
+    background-color: #3b82f6;
+}
+
+.ck-card-status-row {
+    margin: 6px 0 4px;
+}
+
+.ck-due-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.ck-due-completed {
+    background-color: #d1fae5;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+}
+
+.ck-due-overdue {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+}
+
+.ck-due-soon {
+    background-color: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fcd34d;
+}
+
+.ck-due-normal {
+    background-color: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+}
+
+/* ==========================================================================
+   2. 全三列看板现代配色（左侧 4px 彩色状态条 + 极浅柔和底色 + 细腻边框）
+   ========================================================================== */
+#board {
+    border-collapse: separate;
+    border-spacing: 12px 0;
+    table-layout: fixed;
+}
+
+#board th.board-column-header {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    padding: 10px 12px;
+    color: #1e293b;
+}
+
+#board th.board-column-header.ck-col-todo {
+    border-top: 3px solid #3b82f6;
+    background: #f8fafc;
+}
+
+#board th.board-column-header.ck-col-doing {
+    border-top: 3px solid #f59e0b;
+    background: #fffbeb;
+}
+
+#board th.board-column-header.ck-col-done {
+    border-top: 3px solid #10b981;
+    background: #ecfdf5;
+}
+
+#board td.ck-col-todo,
+#board td.ck-col-doing,
+#board td.ck-col-done {
+    border: 1px solid #e2e8f0;
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    padding: 8px 8px 12px;
+    vertical-align: top;
+}
+
+#board td.ck-col-todo {
+    background: #f8fafc;
+}
+
+#board td.ck-col-doing {
+    background: #fffdf5;
+}
+
+#board td.ck-col-done {
+    background: #f4fbf7;
+}
+
+.task-board {
+    border-radius: 8px !important;
+    padding: 10px 12px !important;
+    margin-bottom: 10px !important;
+    background-color: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-left: 4px solid #64748b !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.task-board:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+}
+
+/* 待办列：清爽蓝灰风格 */
+.task-board.ck-col-todo {
+    background-color: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+    border-left: 4px solid #3b82f6 !important;
+}
+
+/* 进行中列：暖琥珀风格 */
+.task-board.ck-col-doing {
+    background-color: #fffbeb !important;
+    border-color: #fde68a !important;
+    border-left: 4px solid #f59e0b !important;
+}
+
+/* 完成列：柔和薄荷绿风格 */
+.task-board.ck-col-done,
+.task-board.ck-task-completed,
+.task-board:has([data-ck-state="completed"]) {
+    background-color: #ecfdf5 !important;
+    border-color: #a7f3d0 !important;
+    border-left: 4px solid #10b981 !important;
+}
+
+.task-board.ck-col-done .task-board-title a,
+.task-board.ck-task-completed .task-board-title a,
+.task-board:has([data-ck-state="completed"]) .task-board-title a {
+    color: #065f46;
+}
+
+.task-board .task-board-title {
+    margin: 6px 0 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.task-board .task-board-title a {
+    color: #0f172a;
+}
+
+.task-board .task-board-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.task-board .task-board-header .task-board-avatars {
+    margin-left: auto;
+    float: none;
+}
+
+.task-board .task-board-assignee {
+    color: #475569;
+    font-weight: 500;
+}
+
+.task-board .task-board-icons {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(148, 163, 184, 0.35);
+}
+
+.task-board .task-board-icons-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.task-board .task-board-icons .ck-priority-badge {
+    margin-left: auto;
+}
+
+.draggable-placeholder {
+    border: 2px dashed #94a3b8 !important;
+    background: rgba(226, 232, 240, 0.45) !important;
+    border-radius: 8px !important;
+    margin-bottom: 10px !important;
+}
+
+/* ==========================================================================
+   3. 屏蔽阻塞转圈遮罩 + 轻量非阻塞同步提示条
+   ========================================================================== */
+#app-loading-icon,
+.task-board-saving-icon {
+    display: none !important;
+}
+
+.task-board-saving-state {
+    opacity: 1 !important;
+}
+
+.ck-sync-toast {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 10500;
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    pointer-events: none;
+}
+
+.ck-sync-toast.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ck-sync-toast.is-success {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+}
+
+.ck-sync-toast.is-error {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+/* ==========================================================================
+   4. 修复黑色弹窗背景 -> 清爽明亮的现代模态框（兼容系统深色模式）
+   ========================================================================== */
+#modal-overlay {
+    background: rgba(15, 23, 42, 0.28) !important;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 1000 !important;
+}
+
+#modal-box {
+    top: 4% !important;
+    max-height: calc(100vh - 48px) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    background: #ffffff !important;
+    color: #1e293b !important;
+    border-radius: 12px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 24px 54px rgba(15, 23, 42, 0.18), 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+#modal-header {
+    flex-shrink: 0;
+    background: #ffffff !important;
+    padding: 10px 16px 6px !important;
+    border-bottom: 1px solid #f1f5f9;
+    z-index: 2;
+}
+
+#modal-close-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #64748b !important;
+    text-decoration: none !important;
+    transition: all 0.15s ease;
+}
+
+#modal-close-button:hover {
+    background: #fee2e2;
+    color: #dc2626 !important;
+}
+
+#modal-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto !important;
+    background: #ffffff !important;
+    color: #1e293b !important;
+    padding: 10px 24px 20px !important;
+}
+
+#modal-content .page-header {
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+}
+
+#modal-content .page-header h2 {
+    color: #0f172a !important;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+}
+
+#modal-content label {
+    color: #334155 !important;
+    font-weight: 600;
+    font-size: 13px;
+    margin-top: 8px;
+    margin-bottom: 4px;
+}
+
+#modal-content input[type="text"],
+#modal-content input[type="number"],
+#modal-content input[type="password"],
+#modal-content input[type="email"],
+#modal-content input[type="url"],
+#modal-content select,
+#modal-content textarea,
+#modal-content .select2-container--default .select2-selection--single,
+#modal-content .select2-container--default .select2-selection--multiple {
+    background-color: #ffffff !important;
+    color: #1e293b !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    padding: 4px 10px;
+    box-sizing: border-box;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#modal-content .select2-container--default .select2-selection--single {
+    height: 36px !important;
+    padding: 0 30px 0 10px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+#modal-content input[type="text"]:focus,
+#modal-content input[type="number"]:focus,
+#modal-content select:focus,
+#modal-content textarea:focus {
+    border-color: #2563eb !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
+    outline: none;
+}
+
+#modal-content .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #1e293b !important;
+    line-height: 1.4 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+#modal-content .select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 34px !important;
+    right: 6px !important;
+}
+
+.color-picker-option {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    height: auto !important;
+    line-height: 1.4 !important;
+}
+
+.color-picker-square {
+    width: 14px !important;
+    height: 14px !important;
+    border-radius: 3px !important;
+    margin-right: 0 !important;
+    flex-shrink: 0;
+}
+
+.color-picker-label {
+    padding-bottom: 0 !important;
+    line-height: 1.4 !important;
+}
+
+#modal-content .form-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #f1f5f9;
+    font-size: 0;
+}
+
+#modal-content .form-actions .btn,
+#modal-content .form-actions a {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    border-radius: 8px !important;
+    padding: 0 18px !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+#modal-content .form-actions a {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #475569 !important;
+}
+
+#modal-content .form-actions a:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+    color: #1e293b !important;
+}
+
+#modal-content .btn {
+    border-radius: 8px !important;
+    padding: 7px 16px !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+}
+
+#modal-content .btn-blue {
+    background: #2563eb !important;
+    border: 1px solid #2563eb !important;
+    color: #ffffff !important;
+}
+
+#modal-content .btn-blue:hover {
+    background: #1d4ed8 !important;
+    border-color: #1d4ed8 !important;
+}
+
+#modal-content .sidebar {
+    border-right: 1px solid #e2e8f0;
+}
+
+#modal-content .sidebar a {
+    color: #334155 !important;
+}
+
+#modal-content .sidebar li.active a {
+    color: #1d4ed8 !important;
+    font-weight: 600;
+}
+
+#ui-datepicker-div {
+    z-index: 10000 !important;
+    background: #ffffff !important;
+    color: #1e293b !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16) !important;
+}
+
+#ui-datepicker-div .ui-datepicker-buttonpane {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 6px 4px;
+    border-top: 1px solid #e2e8f0;
+    background: transparent;
+}
+
+#ui-datepicker-div .ui-datepicker-buttonpane button {
+    float: none !important;
+    margin: 0 !important;
+    padding: 5px 11px !important;
+    border-radius: 6px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    opacity: 1 !important;
+    background-image: none !important;
+}
+
+#ui-datepicker-div .ui-datepicker-buttonpane button.ui-datepicker-current {
+    margin-right: auto !important;
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #334155 !important;
+}
+
+#ui-datepicker-div .ui-datepicker-buttonpane button.ck-dp-cancel {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #475569 !important;
+}
+
+#ui-datepicker-div .ui-datepicker-buttonpane button.ck-dp-cancel:hover {
+    background: #f1f5f9 !important;
+}
+
+#ui-datepicker-div .ui-datepicker-buttonpane button.ui-datepicker-close {
+    background: #2563eb !important;
+    border: 1px solid #2563eb !important;
+    color: #ffffff !important;
+}
+
+#ui-datepicker-div .ui-datepicker-buttonpane button.ui-datepicker-close:hover {
+    background: #1d4ed8 !important;
+}
+
+/* ==========================================================================
+   5. 顶部操作栏（新建任务 + 燃尽图 + 5项快捷筛选）
+   ========================================================================== */
+.ck-quick-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 14px;
+    margin: 10px 0 8px;
+    padding: 10px 14px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.ck-toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.ck-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: all 0.15s ease;
+    cursor: pointer;
+}
+
+.ck-action-btn i.fa {
+    color: inherit !important;
+}
+
+.ck-nav-btn {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #334155 !important;
+}
+
+.ck-nav-btn:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    color: #1d4ed8 !important;
+}
+
+.ck-nav-btn.is-active {
+    background: #2563eb !important;
+    border-color: #2563eb !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28);
+}
+
+.ck-create-btn {
+    background: #ecfdf5;
+    border: 1px solid #6ee7b7;
+    color: #047857 !important;
+}
+
+.ck-create-btn:hover {
+    background: #d1fae5;
+    border-color: #34d399;
+    color: #065f46 !important;
+    transform: translateY(-1px);
+}
+
+/* 顶部同级视图切换栏（概览 / 看板 / 燃尽图分析）当前页高亮 */
+.views-switcher-component .views li.active {
+    background: #2563eb !important;
+    border-color: #2563eb !important;
+}
+
+.views-switcher-component .views li.active a,
+.views-switcher-component .views li.active a i.fa {
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+.ck-toolbar-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+}
+
+.ck-quick-filters-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    margin-right: 2px;
+}
+
+.ck-quick-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none !important;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    transition: all 0.15s ease;
+}
+
+.ck-quick-filter-btn:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    color: #1d4ed8;
+}
+
+.ck-quick-filter-btn.is-active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff !important;
+    box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+}
+
+.ck-quick-filter-btn.ck-tone-danger.is-active {
+    background: #dc2626;
+    border-color: #dc2626;
+}
+
+.ck-quick-filter-btn.ck-tone-warning.is-active {
+    background: #d97706;
+    border-color: #d97706;
+}
+
+.ck-quick-filter-btn.ck-tone-overdue.is-active {
+    background: #b91c1c;
+    border-color: #b91c1c;
+}
+
+/* ==========================================================================
+   6. 页面深度瘦身：隐藏冗余原生入口与杂乱卡片小图标
+   ========================================================================== */
+.ck-hidden-entry,
+.views-switcher-component .views li:has(> a.view-listing),
+.views-switcher-component .views li:has(> a[href*="Calendar"], > a[href*="Gantt"]),
+.project-header .dropdown-component ul li:has(.filter-display-mode, .filter-compact, .filter-vert-collapse),
+.project-header .dropdown-component ul li:has(a[href*="BoardViewController"][href*="readonly"], a[href*="FeedController"]),
+.filter-box ul li:has(a[href*="DocumentationController"]),
+.menus-container ul li:has(a[href*="DocumentationController"]),
+.board-swimlane-toggle,
+.board-column-header ul li:has(.board-toggle-column-view) {
+    display: none !important;
+}
+
+/* 看板卡片信息提纯：仅留标题、优先级徽章、动态截止标签、负责人、评论/附件数 */
+.task-board .task-board-category-container,
+.task-board .task-tags,
+.task-board .task-board-reference,
+.task-board .task-score,
+.task-board .task-time-estimated,
+.task-board .task-date,
+.task-board .task-icon-age,
+.task-board .task-board-icons span:has(> .flag-milestone),
+.task-board .task-board-icons a[href*="BoardTooltipController"][href*="description"],
+.task-board .task-board-icons a[href*="BoardTooltipController"][href*="recurrence"],
+.task-board .task-board-icons a[href*="BoardTooltipController"][href*="tasklinks"],
+.task-board .task-board-icons a[href*="BoardTooltipController"][href*="externallinks"],
+.task-board .task-board-icons a[href*="BoardTooltipController"][href*="subtasks"] {
+    display: none !important;
+}
+
+/* ==========================================================================
+   7. 极简任务创建/编辑表单样式
+   ========================================================================== */
+.ck-task-form .ck-form-field {
+    margin-bottom: 10px;
+}
+
+.ck-task-form .ck-field-title input {
+    width: 100%;
+    font-size: 15px !important;
+    font-weight: 600;
+    padding: 9px 12px !important;
+}
+
+.ck-task-form .ck-form-core-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
+    margin: 10px 0 12px;
+    align-items: start;
+}
+
+.ck-task-form .ck-form-core-grid .ck-form-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0;
+}
+
+.ck-task-form .ck-form-core-grid .ck-assignee-header,
+.ck-task-form .ck-form-core-grid > .ck-form-field > label {
+    min-height: 26px;
+    display: flex;
+    align-items: center;
+    margin: 0 0 6px !important;
+}
+
+.ck-task-form .ck-form-core-grid .ck-assignee-header label {
+    margin: 0 !important;
+}
+
+.ck-task-form .ck-form-core-grid select,
+.ck-task-form .ck-form-core-grid input {
+    width: 100%;
+    height: 36px !important;
+    margin: 0 !important;
+}
+
+.ck-task-form .ck-assignee-header {
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.ck-task-form .ck-assign-me-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 9px;
+    margin: 0;
+    border-radius: 999px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1d4ed8 !important;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none !important;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+}
+
+.ck-task-form .ck-assign-me-pill:hover {
+    background: #dbeafe;
+    border-color: #93c5fd;
+    color: #1e40af !important;
+}
+
+.ck-task-form .ck-assign-me-pill i.fa {
+    color: inherit !important;
+}
+
+.ck-task-form .ck-field-description textarea {
+    min-height: 96px;
+}
+
+.ck-task-form .ck-advanced-options,
+.ck-task-form .ck-attachment-options {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 9px 14px;
+    margin: 8px 0;
+}
+
+.ck-task-form .ck-advanced-toggle,
+.ck-task-form .ck-attachment-options .accordion-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+    user-select: none;
+}
+
+.ck-task-form .ck-advanced-content {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ck-task-form .ck-advanced-group {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 14px 12px;
+}
+
+.ck-task-form .ck-advanced-group-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed #e2e8f0;
+}
+
+.ck-task-form .ck-advanced-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
+    align-items: start;
+}
+
+.ck-task-form .ck-advanced-grid .ck-form-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0;
+}
+
+.ck-task-form .ck-advanced-grid .ck-form-field > label {
+    margin: 0 0 5px !important;
+    font-size: 12.5px;
+    color: #334155;
+}
+
+.ck-task-form .ck-advanced-grid select,
+.ck-task-form .ck-advanced-grid input:not([type="checkbox"]) {
+    width: 100% !important;
+    height: 36px !important;
+    margin: 0 !important;
+}
+
+.ck-task-form .select2-container {
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+.ck-task-form .select2-container--default .select2-selection--multiple {
+    min-height: 36px !important;
+}
+
+.ck-task-form .ck-advanced-grid .ck-field-full {
+    grid-column: 1 / -1;
+}
+
+.ck-task-form .ck-input-with-unit {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ck-task-form .ck-input-with-unit input {
+    flex: 1;
+    min-width: 0;
+}
+
+.ck-task-form .ck-input-with-unit .ck-unit {
+    flex-shrink: 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #64748b;
+    padding: 0 4px;
+}
+
+.ck-task-form .ck-form-extra-check label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 2px 0 0 !important;
+    font-weight: 500 !important;
+}
+
+.ck-task-form .ck-another-task {
+    margin: 10px 0 4px;
+}
+
+@media (max-width: 768px) {
+    .ck-task-form .ck-form-core-grid,
+    .ck-task-form .ck-advanced-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   8. 顶部站内通知中心红点角标与下拉预览
+   ========================================================================== */
+.ck-notif-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-right: 6px;
+}
+
+.ck-notif-bell {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 6px;
+    text-decoration: none !important;
+}
+
+.ck-notif-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 10px;
+    background: #e53935;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+    box-shadow: 0 0 0 1px #fff;
+}
+
+.ck-notif-panel {
+    position: absolute;
+    right: 0;
+    top: 28px;
+    width: 380px;
+    max-width: 92vw;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+    z-index: 9999;
+    text-align: left;
+    color: #1f2937;
+}
+
+.ck-notif-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #e5e7eb;
+    background: #f9fafb;
+    border-radius: 10px 10px 0 0;
+    font-size: 13px;
+}
+
+.ck-notif-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.ck-notif-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.ck-notif-btn:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    color: #1d4ed8;
+}
+
+.ck-notif-scan-result {
+    padding: 6px 12px;
+    font-size: 11px;
+    background: #eff6ff;
+    color: #1e40af;
+    border-bottom: 1px solid #dbeafe;
+}
+
+.ck-notif-list {
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.ck-notif-item,
+.ck-notif-item-link {
+    display: block;
+    padding: 10px 12px;
+    border-bottom: 1px solid #f1f5f9;
+    text-decoration: none !important;
+    color: inherit;
+    cursor: pointer;
+    transition: background-color 0.14s ease;
+}
+
+.ck-notif-item:hover,
+.ck-notif-item-link:hover {
+    background: #eff6ff;
+}
+
+.ck-notif-item-link:hover .ck-notif-item-title {
+    color: #1d4ed8;
+}
+
+.ck-notif-item-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+    font-size: 11px;
+    color: #64748b;
+}
+
+.ck-notif-tag {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.ck-notif-tag-warning {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.ck-notif-tag-danger {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.ck-notif-tag-mention {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.ck-notif-tag-info {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.ck-notif-tag-normal {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.ck-notif-item-title,
+.ck-notif-item-title a {
+    font-size: 12.5px;
+    color: #111827;
+    text-decoration: none;
+    line-height: 1.4;
+    display: block;
+}
+
+.ck-notif-item-title a:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+.ck-notif-empty,
+.ck-notif-loading {
+    padding: 18px 12px;
+    text-align: center;
+    font-size: 12.5px;
+    color: #6b7280;
+}
+
+.ck-notif-panel-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-top: 1px solid #e5e7eb;
+    background: #f9fafb;
+    border-radius: 0 0 10px 10px;
+    font-size: 12px;
+}
+
+.ck-notif-panel-footer a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.ck-notif-panel-footer a:hover {
+    text-decoration: underline;
+}
+
+.ck-history-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.ck-history-tip {
+    font-size: 12.5px;
+    color: #475569;
+}
+
+.ck-history-clear-btn {
+    padding: 4px 10px !important;
+    font-size: 12px !important;
+}
+
+.ck-history-list {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   9. 评论 @提及 高亮、附件提示与燃尽图双口径工具栏
+   ========================================================================== */
+.ck-mention {
+    display: inline-block;
+    padding: 0 5px;
+    margin: 0 1px;
+    border-radius: 4px;
+    background: #ede9fe;
+    color: #5b21b6;
+    font-weight: 600;
+}
+
+.ck-comment-empty,
+.ck-upload-tips {
+    font-size: 12.5px;
+    line-height: 1.6;
+}
+
+.ck-project-dates-fieldset {
+    margin: 12px 0;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+.ck-burndown-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.ck-burndown-modes {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ck-toolbar-label {
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.ck-mode-btn {
+    padding: 5px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #334155 !important;
+    text-decoration: none !important;
+    font-size: 12.5px;
+}
+
+.ck-mode-btn.is-active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+.ck-deviation-banner {
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.ck-deviation-meta {
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+.ck-burndown-chart-wrap .c3-line-ideal {
+    stroke-dasharray: 6, 4;
+    stroke-width: 2px;
+}

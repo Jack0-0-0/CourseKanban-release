@@ -1,0 +1,28 @@
+<?php
+
+return array(
+    'Course Kanban' => '课程项目协作看板',
+    'Backlog' => '待办',
+    'Ready' => '准备中',
+    'Work in progress' => '进行中',
+    'Done' => '完成',
+    'Low' => '低',
+    'Medium' => '中',
+    'High' => '高',
+    'All' => '全部',
+    'My tasks' => '只看我的',
+    'High priority' => '高优先级',
+    'Due soon' => '即将逾期',
+    'Overdue' => '已逾期',
+    'Completed' => '已完成',
+    'Mark all as read' => '一键全部已读',
+    'Check deadline alerts now' => '立即检测预警',
+    'No unread notifications.' => '暂无未读通知。',
+    'Burndown by task count' => '按任务数量',
+    'Burndown by complexity' => '按复杂度',
+    'Ideal remaining' => '理想剩余工作量',
+    'Actual remaining' => '实际剩余工作量',
+    'Refresh today stats' => '刷新当日统计',
+    'Start date' => '开始日期',
+    'End date' => '结束日期',
+);

@@ -1,0 +1,14 @@
+*.sqlite
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
+kanboard/data/files/*
+!kanboard/data/files/.gitkeep
+kanboard/data/cache/*
+!kanboard/data/cache/.gitkeep
+kanboard/data/config.php
+kanboard/config.php
+*.log
+.phpunit.result.cache
+.DS_Store
+Thumbs.db
